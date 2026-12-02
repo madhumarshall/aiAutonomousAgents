@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0.0",
+  "items": [
+    {"id": "discovery", "path": "workflows/discovery.md", "entry": true},
+    {"id": "analyze", "path": "workflows/analyze.md"},
+    {"id": "clarify", "path": "workflows/clarify.md"},
+    {"id": "design", "path": "workflows/design.md"},
+    {"id": "review", "path": "workflows/review.md"},
+    {"id": "evaluate", "path": "workflows/evaluate.md"},
+    {"id": "generate", "path": "workflows/generate.md"},
+    {"id": "improve", "path": "workflows/improve.md"},
+    {"id": "context-engineering", "path": "workflows/context-engineering.md", "support": true}
+  ]
+}

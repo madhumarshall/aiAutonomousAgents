@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1.0.0",
+  "items": [
+    {"id": "enterprise-discovery", "path": "skills/enterprise-discovery/SKILL.md", "triggers": ["discover", "artifact", "requirements", "repository", "diagram"], "phase": ["discover"], "status": "available"},
+    {"id": "business-analysis", "path": "skills/business-analysis/SKILL.md", "triggers": ["goal", "business", "process", "policy", "rule"], "phase": ["analyze"], "status": "available"},
+    {"id": "workflow-mining", "path": "skills/workflow-mining/SKILL.md", "triggers": ["workflow", "approval", "journey", "decision"], "phase": ["analyze", "design"], "status": "available"},
+    {"id": "knowledge-graph-design", "path": "skills/knowledge-graph-design/SKILL.md", "triggers": ["ontology", "entity", "relationship", "knowledge graph"], "phase": ["analyze", "design"], "status": "available"},
+    {"id": "agent-design", "path": "skills/agent-design/SKILL.md", "triggers": ["agent", "autonomous", "orchestration", "human approval"], "phase": ["design"], "status": "available"},
+    {"id": "system-design", "path": "skills/system-design/SKILL.md", "triggers": ["architecture", "system", "scale", "reliability"], "phase": ["design"], "status": "available"},
+    {"id": "integration-design", "path": "skills/integration-design/SKILL.md", "triggers": ["integration", "event", "connector", "dependency"], "phase": ["design"], "status": "available"},
+    {"id": "api-design", "path": "skills/api-design/SKILL.md", "triggers": ["api", "openapi", "contract", "endpoint"], "phase": ["design"], "status": "available"},
+    {"id": "database-design", "path": "skills/database-design/SKILL.md", "triggers": ["database", "schema", "data model", "migration"], "phase": ["design"], "status": "available"},
+    {"id": "security-review", "path": "skills/security-review/SKILL.md", "triggers": ["security", "threat", "privacy", "identity"], "phase": ["review", "evaluate"], "status": "available"},
+    {"id": "evaluation-design", "path": "skills/evaluation-design/SKILL.md", "triggers": ["evaluate", "quality", "acceptance", "readiness"], "phase": ["review", "evaluate"], "status": "available"},
+    {"id": "deployment-design", "path": "skills/deployment-design/SKILL.md", "triggers": ["deploy", "kubernetes", "cloud", "terraform"], "phase": ["design", "generate"], "status": "available"},
+    {"id": "monitoring-design", "path": "skills/monitoring-design/SKILL.md", "triggers": ["observability", "monitoring", "slo", "telemetry"], "phase": ["design", "evaluate"], "status": "available"},
+    {"id": "industry-research", "path": "skills/industry-research/SKILL.md", "triggers": ["industry trend", "market trend", "benchmark", "modern pattern", "emerging technology"], "phase": ["discover", "analyze", "design"], "status": "available"}
+  ]
+}

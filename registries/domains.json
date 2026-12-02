@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0.0",
+  "items": [
+    {"id": "ats", "path": "domains/ats/PACK.md", "aliases": ["applicant tracking", "recruiting"], "status": "available"},
+    {"id": "recruitment", "path": "domains/recruitment/PACK.md", "aliases": ["hiring", "talent acquisition"], "status": "available"},
+    {"id": "hr", "path": "domains/hr/PACK.md", "aliases": ["human resources", "employee"], "status": "available"},
+    {"id": "insurance", "path": "domains/insurance/PACK.md", "aliases": ["policy", "claim", "underwriting"], "status": "available"},
+    {"id": "healthcare", "path": "domains/healthcare/PACK.md", "aliases": ["clinical", "patient", "provider"], "status": "available"},
+    {"id": "banking", "path": "domains/banking/PACK.md", "aliases": ["account", "payment", "loan"], "status": "available"},
+    {"id": "crm", "path": "domains/crm/PACK.md", "aliases": ["customer relationship", "lead", "opportunity"], "status": "available"},
+    {"id": "procurement", "path": "domains/procurement/PACK.md", "aliases": ["purchasing", "supplier", "sourcing"], "status": "available"},
+    {"id": "ecommerce", "path": "domains/ecommerce/PACK.md", "aliases": ["commerce", "cart", "order"], "status": "available"},
+    {"id": "customer-support", "path": "domains/customer-support/PACK.md", "aliases": ["service desk", "case", "ticket"], "status": "available"},
+    {"id": "supply-chain", "path": "domains/supply-chain/PACK.md", "aliases": ["logistics", "inventory", "fulfillment"], "status": "available"}
+  ]
+}

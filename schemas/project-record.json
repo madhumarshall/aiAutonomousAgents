@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Project Record",
+  "type": "object",
+  "required": ["id", "name", "status", "phase", "goal", "evidence", "gaps", "activeCapabilities", "lastUpdated"],
+  "properties": {
+    "id": {"type": "string"},
+    "name": {"type": "string"},
+    "status": {"enum": ["discovering", "analyzing", "designing", "reviewing", "evaluated", "generated", "blocked"]},
+    "phase": {"type": "string"},
+    "goal": {"type": "string"},
+    "scope": {"type": "object"},
+    "evidence": {"type": "array"},
+    "gaps": {"type": "array"},
+    "assumptions": {"type": "array"},
+    "activeCapabilities": {"type": "object"},
+    "lastUpdated": {"type": ["string", "null"], "format": "date-time"}
+  }
+}

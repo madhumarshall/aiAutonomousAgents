@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1.0.0",
+  "stores": [
+    {"id": "graph", "path": "knowledge/graphs/enterprise-graph.json", "schema": "schemas/knowledge-graph.json"},
+    {"id": "glossary", "path": "knowledge/terminology/business-glossary.json", "schema": "schemas/terminology-entry.json"},
+    {"id": "acronyms", "path": "knowledge/terminology/acronym-registry.json"},
+    {"id": "dictionary", "path": "knowledge/terminology/terminology-dictionary.json"},
+    {"id": "synonyms", "path": "knowledge/terminology/synonym-map.json"},
+    {"id": "domain-language", "path": "knowledge/terminology/domain-language-map.json"},
+    {"id": "workflows", "path": "knowledge/workflows"},
+    {"id": "artifacts", "path": "knowledge/artifacts"}
+  ],
+  "rules": {
+    "provenanceRequired": true,
+    "derivedKnowledgeSeparateFromCode": true,
+    "duplicateIdentity": "merge-or-link",
+    "conflicts": "preserve-explicitly"
+  }
+}

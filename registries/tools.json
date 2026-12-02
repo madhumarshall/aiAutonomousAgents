@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0.0",
+  "items": [
+    {"id": "filesystem", "state": "available", "scope": "workspace-read-write", "triggers": ["all-tasks"], "artifacts": ["workspace-files"], "requiresConsent": false},
+    {"id": "git", "state": "available", "scope": "repository-read", "triggers": ["repository", "history", "diff"], "artifacts": ["github", "gitlab", "local-git"], "requiresConsent": false},
+    {"id": "markdown-reader", "state": "available", "scope": "artifact-read", "triggers": ["markdown"], "artifacts": ["markdown"], "requiresConsent": false},
+    {"id": "office-document-reader", "state": "recommended", "scope": "artifact-read", "triggers": ["pdf", "docx", "pptx", "xlsx"], "artifacts": ["pdf", "docx", "pptx", "xlsx"], "requiresConsent": true},
+    {"id": "tabular-reader", "state": "available", "scope": "artifact-read", "triggers": ["csv", "xlsx", "schema"], "artifacts": ["csv", "xlsx"], "requiresConsent": false},
+    {"id": "api-spec-reader", "state": "available", "scope": "artifact-read", "triggers": ["openapi", "swagger", "api"], "artifacts": ["openapi", "swagger"], "requiresConsent": false},
+    {"id": "diagram-reader", "state": "recommended", "scope": "artifact-read", "triggers": ["architecture", "drawio", "visio", "image"], "artifacts": ["drawio", "visio", "svg", "png", "jpeg"], "requiresConsent": true},
+    {"id": "url-reader", "state": "recommended", "scope": "external-read", "triggers": ["url", "documentation"], "artifacts": ["url"], "requiresConsent": true},
+    {"id": "infrastructure-reader", "state": "available", "scope": "artifact-read", "triggers": ["kubernetes", "terraform", "deployment"], "artifacts": ["yaml", "hcl"], "requiresConsent": false},
+    {"id": "database-schema-reader", "state": "available", "scope": "artifact-read", "triggers": ["database", "ddl", "entity"], "artifacts": ["sql", "ddl", "migration"], "requiresConsent": false},
+    {"id": "enterprise-app-reader", "state": "recommended", "scope": "authorized-integration", "triggers": ["confluence", "sharepoint", "jira", "servicenow", "salesforce", "sap"], "artifacts": ["enterprise-record"], "requiresConsent": true}
+  ]
+}

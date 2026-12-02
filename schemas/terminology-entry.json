@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Terminology Entry",
+  "type": "object",
+  "required": ["id", "term", "definition", "domain", "status", "sourceIds", "lastUpdated"],
+  "properties": {
+    "id": {"type": "string"},
+    "term": {"type": "string"},
+    "definition": {"type": "string"},
+    "domain": {"type": "string"},
+    "status": {"enum": ["proposed", "approved", "deprecated"]},
+    "synonyms": {"type": "array"},
+    "acronyms": {"type": "array"},
+    "conflicts": {"type": "array"},
+    "sourceIds": {"type": "array"},
+    "lastUpdated": {"type": "string", "format": "date-time"}
+  }
+}

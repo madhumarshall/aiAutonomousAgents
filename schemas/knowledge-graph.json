@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Enterprise Knowledge Graph",
+  "type": "object",
+  "required": ["schemaVersion", "nodes", "edges", "ontologyVersion", "lastUpdated"],
+  "properties": {
+    "schemaVersion": {"type": "string"},
+    "nodes": {
+      "type": "array",
+      "items": {"type": "object", "required": ["id", "type", "label", "sourceIds", "confidence", "validFrom"]}
+    },
+    "edges": {
+      "type": "array",
+      "items": {"type": "object", "required": ["id", "type", "from", "to", "sourceIds", "confidence"]}
+    },
+    "ontologyVersion": {"type": "string"},
+    "lastUpdated": {"type": ["string", "null"]}
+  }
+}

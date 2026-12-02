@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0.0",
+  "supportedStates": ["available", "installed", "recommended", "active"],
+  "defaults": {
+    "state": "available",
+    "installed": false,
+    "active": false,
+    "source": "workspace-registry-only",
+    "globalDiscovery": false
+  },
+  "items": [
+    {"id": "filesystem", "state": "recommended", "activation": "on-demand", "purpose": "Workspace and approved artifact access"},
+    {"id": "github", "state": "recommended", "activation": "on-demand", "purpose": "Authorized GitHub repository discovery"},
+    {"id": "gitlab", "state": "recommended", "activation": "on-demand", "purpose": "Authorized GitLab repository discovery"},
+    {"id": "browser", "state": "recommended", "activation": "on-demand", "purpose": "Authorized web application inspection"},
+    {"id": "fetch", "state": "recommended", "activation": "on-demand", "purpose": "Retrieve explicitly supplied URLs"},
+    {"id": "memory", "state": "recommended", "activation": "on-demand", "purpose": "Optional managed persistence; files remain authoritative"},
+    {"id": "neo4j", "state": "recommended", "activation": "on-demand", "purpose": "Graph storage and traversal"},
+    {"id": "database", "state": "recommended", "activation": "on-demand", "purpose": "Authorized read-only schema and metadata discovery"},
+    {"id": "confluence", "state": "recommended", "activation": "on-demand", "purpose": "Authorized Confluence content discovery"},
+    {"id": "jira", "state": "recommended", "activation": "on-demand", "purpose": "Authorized Jira issue and workflow discovery"},
+    {"id": "sharepoint", "state": "recommended", "activation": "on-demand", "purpose": "Authorized SharePoint artifact discovery"},
+    {"id": "servicenow", "state": "recommended", "activation": "on-demand", "purpose": "Authorized ServiceNow record discovery"},
+    {"id": "salesforce", "state": "recommended", "activation": "on-demand", "purpose": "Authorized CRM metadata discovery"},
+    {"id": "sap", "state": "recommended", "activation": "on-demand", "purpose": "Authorized SAP metadata discovery"}
+  ]
+}

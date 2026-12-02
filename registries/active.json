@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectId": null,
+  "phase": "idle",
+  "active": {
+    "skills": [],
+    "tools": ["filesystem"],
+    "mcps": [],
+    "workflows": [],
+    "domains": []
+  },
+  "activationPolicy": "least-privilege, task-scoped, reversible",
+  "lastUpdated": null,
+  "rationale": "No task is active."
+}

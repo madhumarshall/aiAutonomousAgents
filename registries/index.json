@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0.0",
+  "workspace": "enterprise-autonomous-system-foundry",
+  "authority": "workspace",
+  "globalCapabilitiesDefault": "inactive",
+  "startup": {
+    "load": [
+      "registries/index.json",
+      "registries/skills.json",
+      "registries/tools.json",
+      "registries/mcps.json",
+      "registries/workflows.json",
+      "registries/domains.json",
+      "registries/active.json",
+      "memory/index.json",
+      "knowledge/index.json",
+      "workflows/index.json"
+    ],
+    "loadBodies": "on-demand-only"
+  },
+  "registries": [
+    {"id": "skills", "path": "registries/skills.json"},
+    {"id": "tools", "path": "registries/tools.json"},
+    {"id": "mcps", "path": "registries/mcps.json"},
+    {"id": "workflows", "path": "registries/workflows.json"},
+    {"id": "domains", "path": "registries/domains.json"}
+  ]
+}

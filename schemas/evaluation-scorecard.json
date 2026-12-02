@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Evaluation Scorecard",
+  "type": "object",
+  "required": ["projectId", "candidate", "dimensions", "readiness", "evaluatedAt"],
+  "properties": {
+    "projectId": {"type": "string"},
+    "candidate": {"type": "string"},
+    "dimensions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "status", "evidence", "findings"],
+        "properties": {
+          "id": {"enum": ["security", "scalability", "reliability", "maintainability", "cost", "observability", "enterprise-readiness", "governance"]},
+          "status": {"enum": ["pass", "concern", "fail", "not-applicable"]},
+          "evidence": {"type": "array"},
+          "findings": {"type": "array"}
+        }
+      }
+    },
+    "readiness": {"enum": ["ready", "conditional", "not-ready"]},
+    "evaluatedAt": {"type": "string", "format": "date-time"}
+  }
+}

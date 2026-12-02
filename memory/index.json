@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0.0",
+  "categories": [
+    {"id": "projects", "path": "memory/projects", "purpose": "Project scope, phase, evidence, and current state"},
+    {"id": "architecture", "path": "memory/architecture", "purpose": "Accepted architecture context and constraints"},
+    {"id": "systems", "path": "memory/systems", "purpose": "Discovered authoritative system facts"},
+    {"id": "workflows", "path": "memory/workflows", "purpose": "Approved workflow and lifecycle facts"},
+    {"id": "decisions", "path": "memory/decisions", "purpose": "Decisions, alternatives, consequences, and revisit triggers"},
+    {"id": "lessons", "path": "memory/lessons", "purpose": "Reusable lessons and anti-patterns"},
+    {"id": "implementation-history", "path": "memory/implementation-history", "purpose": "Delivered work and implementation outcomes"}
+  ],
+  "retention": "meaningful-long-term-knowledge-only",
+  "exclude": ["secrets", "credentials", "tokens", "raw-conversations", "raw-logs", "large-transient-telemetry"]
+}

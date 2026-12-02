@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Artifact Record",
+  "type": "object",
+  "required": ["id", "name", "format", "source", "fingerprint", "scope", "discoveredAt"],
+  "properties": {
+    "id": {"type": "string"},
+    "name": {"type": "string"},
+    "format": {"type": "string"},
+    "source": {"type": "string"},
+    "owner": {"type": "string"},
+    "version": {"type": "string"},
+    "fingerprint": {"type": "string"},
+    "scope": {"type": "string"},
+    "confidentiality": {"type": "string"},
+    "claims": {"type": "array"},
+    "discoveredAt": {"type": "string", "format": "date-time"}
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Decision Record",
+  "type": "object",
+  "required": ["id", "projectId", "title", "status", "context", "decision", "consequences", "evidenceIds"],
+  "properties": {
+    "id": {"type": "string"},
+    "projectId": {"type": "string"},
+    "title": {"type": "string"},
+    "status": {"enum": ["proposed", "accepted", "rejected", "superseded"]},
+    "context": {"type": "string"},
+    "options": {"type": "array"},
+    "decision": {"type": "string"},
+    "consequences": {"type": "array"},
+    "evidenceIds": {"type": "array"},
+    "revisitTrigger": {"type": "string"},
+    "supersedes": {"type": ["string", "null"]}
+  }
+}
