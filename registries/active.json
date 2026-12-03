@@ -4,7 +4,7 @@
   "phase": "idle",
   "active": {
     "skills": [],
-    "tools": ["filesystem"],
+    "tools": ["filesystem.list", "filesystem.read", "filesystem.search", "filesystem.find"],
     "mcps": [],
     "workflows": [],
     "domains": []

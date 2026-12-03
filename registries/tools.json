@@ -1,16 +1,26 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "2.0.0",
+  "description": "Only executable workspace tools are registered here.",
   "items": [
-    {"id": "filesystem", "state": "available", "scope": "workspace-read-write", "triggers": ["all-tasks"], "artifacts": ["workspace-files"], "requiresConsent": false},
-    {"id": "git", "state": "available", "scope": "repository-read", "triggers": ["repository", "history", "diff"], "artifacts": ["github", "gitlab", "local-git"], "requiresConsent": false},
-    {"id": "markdown-reader", "state": "available", "scope": "artifact-read", "triggers": ["markdown"], "artifacts": ["markdown"], "requiresConsent": false},
-    {"id": "office-document-reader", "state": "recommended", "scope": "artifact-read", "triggers": ["pdf", "docx", "pptx", "xlsx"], "artifacts": ["pdf", "docx", "pptx", "xlsx"], "requiresConsent": true},
-    {"id": "tabular-reader", "state": "available", "scope": "artifact-read", "triggers": ["csv", "xlsx", "schema"], "artifacts": ["csv", "xlsx"], "requiresConsent": false},
-    {"id": "api-spec-reader", "state": "available", "scope": "artifact-read", "triggers": ["openapi", "swagger", "api"], "artifacts": ["openapi", "swagger"], "requiresConsent": false},
-    {"id": "diagram-reader", "state": "recommended", "scope": "artifact-read", "triggers": ["architecture", "drawio", "visio", "image"], "artifacts": ["drawio", "visio", "svg", "png", "jpeg"], "requiresConsent": true},
-    {"id": "url-reader", "state": "recommended", "scope": "external-read", "triggers": ["url", "documentation"], "artifacts": ["url"], "requiresConsent": true},
-    {"id": "infrastructure-reader", "state": "available", "scope": "artifact-read", "triggers": ["kubernetes", "terraform", "deployment"], "artifacts": ["yaml", "hcl"], "requiresConsent": false},
-    {"id": "database-schema-reader", "state": "available", "scope": "artifact-read", "triggers": ["database", "ddl", "entity"], "artifacts": ["sql", "ddl", "migration"], "requiresConsent": false},
-    {"id": "enterprise-app-reader", "state": "recommended", "scope": "authorized-integration", "triggers": ["confluence", "sharepoint", "jira", "servicenow", "salesforce", "sap"], "artifacts": ["enterprise-record"], "requiresConsent": true}
+    {"id": "filesystem.list", "implementation": "foundry.tools.filesystem.ListDirectoryTool", "state": "implemented", "permissions": ["read"]},
+    {"id": "filesystem.read", "implementation": "foundry.tools.filesystem.ReadFileTool", "state": "implemented", "permissions": ["read"]},
+    {"id": "filesystem.write", "implementation": "foundry.tools.filesystem.WriteFileTool", "state": "implemented", "permissions": ["write"]},
+    {"id": "filesystem.search", "implementation": "foundry.tools.filesystem.SearchContentTool", "state": "implemented", "permissions": ["read"]},
+    {"id": "filesystem.find", "implementation": "foundry.tools.filesystem.FindFilesTool", "state": "implemented", "permissions": ["read"]},
+    {"id": "filesystem.copy", "implementation": "foundry.tools.filesystem.CopyPathTool", "state": "implemented", "permissions": ["read", "write"]},
+    {"id": "filesystem.move", "implementation": "foundry.tools.filesystem.MoveOrRenameTool", "state": "implemented", "permissions": ["read", "write"]},
+    {"id": "filesystem.rename", "implementation": "foundry.tools.filesystem.RenamePathTool", "state": "implemented", "permissions": ["read", "write"]},
+    {"id": "filesystem.compare", "implementation": "foundry.tools.filesystem.ComparePathsTool", "state": "implemented", "permissions": ["read"]},
+    {"id": "filesystem.structure", "implementation": "foundry.tools.filesystem.CreateStructureTool", "state": "implemented", "permissions": ["write"]},
+    {"id": "command.run", "implementation": "foundry.tools.commands.CommandTool", "state": "implemented", "permissions": ["command", "write", "network", "external-write"]},
+    {"id": "script.run", "implementation": "foundry.tools.commands.RunScriptTool", "state": "implemented", "permissions": ["command", "write", "network", "external-write"]},
+    {"id": "git.operation", "implementation": "foundry.tools.commands.GitTool", "state": "implemented", "permissions": ["command"]},
+    {"id": "java.maven", "implementation": "foundry.tools.commands.MavenTool", "state": "implemented", "permissions": ["command", "write", "network"]},
+    {"id": "java.gradle", "implementation": "foundry.tools.commands.GradleTool", "state": "implemented", "permissions": ["command", "write", "network"]},
+    {"id": "java.analyze", "implementation": "foundry.tools.commands.JavaAnalysisTool", "state": "implemented", "permissions": ["read"]},
+    {"id": "java.apply_safe_fixes", "implementation": "foundry.tools.commands.JavaFixTool", "state": "implemented", "permissions": ["read", "write"]},
+    {"id": "api.request", "implementation": "foundry.tools.data.HttpRequestTool", "state": "implemented", "permissions": ["network"]},
+    {"id": "data.process", "implementation": "foundry.tools.data.DataProcessTool", "state": "implemented", "permissions": ["read"]},
+    {"id": "report.generate", "implementation": "foundry.tools.filesystem.GenerateReportTool", "state": "implemented", "permissions": ["write"]}
   ]
 }

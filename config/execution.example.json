@@ -1,0 +1,21 @@
+{
+  "workspaceBoundary": "workspace-root",
+  "commandExecution": "allowlist-only-no-shell",
+  "defaultPermissions": {
+    "read": true,
+    "write": false,
+    "command": false,
+    "network": false,
+    "external_write": false
+  },
+  "timeouts": {
+    "command_seconds": 120,
+    "provider_seconds": 30,
+    "mcp_seconds": 30
+  },
+  "context": {
+    "max_file_bytes": 5242880,
+    "max_search_results": 1000,
+    "max_command_output_chars": 100000
+  }
+}

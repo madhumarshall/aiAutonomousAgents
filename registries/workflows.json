@@ -9,6 +9,7 @@
     {"id": "evaluate", "path": "workflows/evaluate.md"},
     {"id": "generate", "path": "workflows/generate.md"},
     {"id": "improve", "path": "workflows/improve.md"},
+    {"id": "autonomous-build", "path": "workflows/autonomous-build.md", "entry": true},
     {"id": "context-engineering", "path": "workflows/context-engineering.md", "support": true}
   ]
 }

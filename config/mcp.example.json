@@ -1,0 +1,15 @@
+{
+  "servers": {
+    "github": {
+      "active": false,
+      "transport": "stdio",
+      "purpose": "Authorized GitHub repository research",
+      "command": ["npx", "-y", "@modelcontextprotocol/server-github"],
+      "cwd": ".",
+      "timeout": 30,
+      "environment": {
+        "GITHUB_TOKEN": "GITHUB_TOKEN"
+      }
+    }
+  }
+}

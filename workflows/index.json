@@ -9,7 +9,8 @@
     {"id": "review", "path": "workflows/review.md", "next": ["evaluate", "design"]},
     {"id": "evaluate", "path": "workflows/evaluate.md", "next": ["generate", "review", "design"]},
     {"id": "generate", "path": "workflows/generate.md", "next": ["improve"]},
-    {"id": "improve", "path": "workflows/improve.md", "next": ["discovery", "analyze", "design"]}
+    {"id": "improve", "path": "workflows/improve.md", "next": ["discovery", "analyze", "design"]},
+    {"id": "autonomous-build", "path": "workflows/autonomous-build.md", "next": ["discovery", "analyze", "design", "review", "evaluate", "generate"]}
   ],
   "support": ["workflows/context-engineering.md"],
   "invariant": "No phase may be skipped without an explicit, persisted reason."

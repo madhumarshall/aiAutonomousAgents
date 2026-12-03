@@ -1,14 +1,57 @@
 # Enterprise Autonomous System Foundry
 
-This workspace is the autonomous system. It is provider-neutral and works with
-Claude Code, Codex CLI, and Copilot CLI without a custom runtime, shell, parser,
-or chat application.
+This workspace is a provider-neutral autonomous system with an executable Python
+runtime under `src/foundry/`. The runtime can be invoked directly or coordinated
+from Claude Code, Codex CLI, Copilot CLI, Git Bash and Ubuntu/WSL.
 
 ## Mission
 
 Transform enterprise goals and artifacts into verified enterprise understanding,
 knowledge graphs, terminology, workflow maps, architectures, implementation
-roadmaps, and autonomous-system designs.
+roadmaps, validated autonomous execution, and generated reports.
+
+## Executable Runtime Contract
+
+The runtime is authoritative for execution:
+
+- `foundry run TASK`: plan, select agents/skills/tools, execute and verify.
+- `foundry plan TASK`: produce a plan without execution.
+- `foundry tools` / `foundry skills`: discover implemented capabilities.
+- `foundry ask`: call an explicitly selected provider.
+- `foundry mcp`: inspect or explicitly activate configured MCP servers.
+
+Only registered and implemented capabilities may execute. Registry entries must
+match classes in `src/foundry/`; CI/tests validate this alignment. Read-only
+operations remain automatic inside the authorized workspace. Write, command,
+network and external-write permissions are explicit CLI/interactive approvals.
+
+## Natural-Language Host Contract
+
+The user must never be instructed to invoke `foundry` manually to use the
+autonomous system. When this folder is opened in Copilot, Claude Code or Codex,
+the host agent is the user interface and the runtime is an internal executor.
+
+For a natural-language request such as “Build an autonomous support system from
+the documents in `inputs`”:
+
+1. Read the request and available artifacts; do not reply with setup instructions.
+2. Run discovery and identify only decision-blocking gaps.
+3. Invoke the planner and `python -m foundry` internally to execute the approved
+   workflow.
+4. Perform read-only discovery automatically inside the workspace.
+5. Ask for one scoped approval before any source write, command, network access
+   or external submission. After approval, pass the corresponding internal
+   permission for that execution scope.
+6. Continue autonomously through failures that have a safe recovery path.
+7. Verify the result, update memory/knowledge and present the final report.
+
+Do not expose internal `--approve-*` flags as instructions to the user. Use them
+only after the host or user has approved the action. Never execute a permission
+before approval. If setup is genuinely missing, install only the missing local
+dependency and continue; do not hand the whole workflow back to the user.
+
+Ask the user only for the business goal, missing artifacts or approval. Commands,
+build commands, skills, tools and provider selection are agent responsibilities.
 
 ## Startup Contract
 
@@ -157,6 +200,7 @@ decision justify it.
 
 - Behavioral rules: this file
 - Capability metadata: `registries/`
+- Executable runtime: `src/foundry/`
 - Repeatable procedures: `skills/`
 - Lifecycle orchestration: `workflows/`
 - Long-term facts: `memory/`

@@ -8,6 +8,14 @@
     "source": "workspace-registry-only",
     "globalDiscovery": false
   },
+  "implementation": "foundry.mcp.client.MCPManager",
+  "configurationPath": "config/mcp.json",
+  "contract": {
+    "defaultActive": false,
+    "transport": "stdio",
+    "approval": ["command", "network", "external-write"],
+    "testedWithoutExternalService": true
+  },
   "items": [
     {"id": "filesystem", "state": "recommended", "activation": "on-demand", "purpose": "Workspace and approved artifact access"},
     {"id": "github", "state": "recommended", "activation": "on-demand", "purpose": "Authorized GitHub repository discovery"},

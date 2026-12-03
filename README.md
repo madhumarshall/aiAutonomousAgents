@@ -1,69 +1,264 @@
 # Enterprise Autonomous System Foundry
 
-A provider-neutral workspace for turning enterprise information into verified
-enterprise understanding, knowledge graphs, architecture, and implementation
-roadmaps.
+A working, provider-neutral autonomous agent platform for enterprise discovery,
+analysis, Java/project execution, architecture design, evaluation and reporting.
+The workspace can still be used from Copilot, Claude Code or Codex, and it also
+provides its own non-chat execution CLI.
 
-Open this folder with `copilot`, `claude`, or `codex`. The shared controller is
-`AGENTS.md`; provider files are thin pointers only.
+## Use It With the AI Agent
 
-## What It Does
+Open this folder in Copilot, Claude Code or Codex and give the business task in
+plain English. Do not type `foundry run`, permission flags, build commands or
+slash commands. The host agent reads `AGENTS.md`, invokes the runtime internally,
+performs safe discovery, and asks only when a real approval is required.
 
-This workspace acts as an Enterprise AI Architect and Autonomous System Foundry.
-Given a business goal and enterprise artifacts, it:
+Example:
 
-1. Starts with discovery and identifies missing evidence.
-2. Extracts entities, terminology, workflows, policies, approvals, systems,
-   APIs, data, and dependencies.
-3. Builds an evidence-linked knowledge graph and company glossary.
-4. Designs business, system, agent, integration, data, security, deployment,
-   and monitoring architecture.
-5. Reviews and evaluates the result for enterprise readiness.
-6. Produces an implementation roadmap without requiring code generation first.
-7. Researches bounded, current industry trends with dated sources when external
-   access is explicitly approved.
+```text
+Build an autonomous customer support system from the documents in inputs/customer-support.
+Inspect the existing repository, identify missing information, design the agents and
+architecture, implement the approved solution, test it, and generate the final report.
+```
 
-It is a documentation and agent-instruction workspace. It does not install a
-custom AI runtime, shell, terminal, chat application, or command parser.
+Another example:
+
+```text
+Analyze the Java repository in inputs/order-service, fix compilation errors after
+approval, run tests, and report what changed.
+```
+
+The agent may ask for missing artifacts or one grouped approval. It should not
+return a command list for you to execute when it can perform the work itself.
+
+Manual CLI examples later in this README are for installation, debugging and
+direct automation only; they are not the normal user workflow.
+
+## What Is Implemented
+
+- Dependency-aware task planning and multi-step execution
+- Sequential and parallel step execution
+- Specialized discovery, Java, architecture, review, research and reporting agents
+- 14 executable registered skills
+- 20 validated filesystem, command, Java, HTTP, data and report tools
+- OpenAI, Anthropic, Gemini, Groq, Hugging Face and Ollama provider adapters
+- Runtime model switching and token-usage capture
+- SQLite conversation, short-term task, knowledge, step and history persistence
+- Explicit workspace read/write/command/network/external-write permissions
+- Human approval for source, command, network and external operations
+- Bounded retry, timeout, context limiting and secret redaction
+- Inactive-by-default MCP contracts and stdio MCP client
+- Real Java/Maven discovery, dependency inspection, compile, safe-fix, retest
+  and report workflow
+
+## Install for the Host Runtime
+
+Python 3.11 or newer is required. From PowerShell:
+
+```powershell
+Set-Location 'C:\Agents\aiAutonomousAgentsCreation'
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -e .
+```
+
+Git Bash:
+
+```bash
+cd /c/Agents/aiAutonomousAgentsCreation
+python -m venv .venv
+source .venv/Scripts/activate
+python -m pip install -e .
+```
+
+Ubuntu/WSL:
+
+```bash
+cd /mnt/c/Agents/aiAutonomousAgentsCreation
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e .
+```
+
+The editable install provides the `foundry` command. It has no runtime package
+dependencies beyond Python's standard library. Provider/model services and
+Maven/Gradle/Git are external prerequisites only when those capabilities are
+used.
 
 ## Quick Start
 
-Run one provider at a time from PowerShell:
+Discover all executable tools and skills:
 
 ```powershell
-Set-Location 'C:\Agents\aiAutonomousAgentsCreation'
-copilot
+foundry tools
+foundry skills
+foundry providers
 ```
 
-To use Claude Code instead:
+Create a plan without changing files or running commands:
 
 ```powershell
-Set-Location 'C:\Agents\aiAutonomousAgentsCreation'
-claude
+foundry plan "Analyze the Java project and identify compilation errors" --target "examples\broken-java-project"
 ```
 
-To use Codex CLI instead:
+Run an approved Java workflow:
 
 ```powershell
-Set-Location 'C:\Agents\aiAutonomousAgentsCreation'
-codex
+foundry run "Analyze my Java project, identify compilation errors, inspect dependencies, suggest fixes and generate a report." `
+  --target "examples\broken-java-project" `
+  --apply-fixes `
+  --approve-command `
+  --approve-write `
+  --approve-network `
+  --project-id java-demo
 ```
 
-Start the CLI only after the terminal is in the workspace folder. Do not run
-these three commands together.
+In Git Bash or Ubuntu, use one command line with `/`-style paths:
 
-### Git Bash
+```bash
+foundry run "Analyze my Java project and generate a report" \
+  --target examples/broken-java-project \
+  --apply-fixes \
+  --approve-command \
+  --approve-write \
+  --approve-network
+```
 
-Use the Windows drive syntax used by Git Bash:
+Without `--approve-command`, build commands stop with `needs-approval`. Without
+`--approve-network`, dependency resolution stops. Without `--approve-write`,
+source fixes and reports stop before modification. Add
+`--interactive` to approve only the permissions requested during the run.
+
+## Acceptance Demonstration
+
+The included project initially demonstrates a missing Java `List` import. The
+autonomous run:
+
+1. Selects the Java specialist.
+2. Inspects sources and detects Maven.
+3. Runs dependency analysis and compilation in parallel.
+4. Captures the compiler diagnostic.
+5. Requests write approval through the permission gate.
+6. Adds only a supported missing import and records a backup.
+7. Runs Maven tests.
+8. Performs a security review and evaluation.
+9. Generates `.runtime/reports/java-demo.md`.
+
+The platform does not modify source before `--approve-write` or interactive
+approval. The compiler failure is marked `recovered` only after a successful
+retest.
+
+## General Tasks
+
+The same orchestration path supports different tasks:
+
+```powershell
+foundry run "Analyze this repository and design a secure API integration" --target "."
+foundry run "Extract approval chains and workflows from the available documents" --target "inputs"
+foundry plan "Design an autonomous support system" --target "inputs\support"
+foundry run "Review security and monitoring readiness" --target "."
+```
+
+Registry triggers select relevant skills. The planner falls back to discovery,
+business analysis and system design if the task has no stronger match.
+
+## Model Providers
+
+Copy the non-secret configuration example:
+
+```powershell
+Copy-Item config\providers.example.json config\providers.json
+```
+
+Never put API keys in that file. Use environment variables:
+
+```powershell
+$t = Read-Host 'OpenAI API key' -MaskInput
+[Environment]::SetEnvironmentVariable('OPENAI_API_KEY', $t, 'User')
+Remove-Variable t
+```
+
+Equivalent supported variables:
+
+- `OPENAI_API_KEY`
+- `ANTHROPIC_API_KEY`
+- `GEMINI_API_KEY`
+- `GROQ_API_KEY`
+- `HUGGINGFACE_API_KEY`
+- Ollama requires no API key
+
+Use a provider only when configured:
+
+```powershell
+foundry ask "Compare tool calling for enterprise agents" --provider openai --approve-network
+foundry run "Design an autonomous support workflow" --provider anthropic --model your-model --approve-network
+```
+
+The deterministic planner continues to work without any provider credentials.
+When a provider is requested, credentials, network failures and provider errors
+are explicit. Usage is recorded when a provider returns token accounting.
+
+## Memory and Continuity
+
+Runtime state is stored in `.runtime/state.sqlite3`. It separates:
+
+- conversation messages
+- short-term task entries
+- persistent project knowledge
+- execution steps
+- action history
+
+Use a stable `--project-id` to continue related work:
+
+```powershell
+foundry run "Analyze the API" --target "." --project-id customer-platform
+foundry history customer-platform
+```
+
+Secrets, private keys and bearer credentials are rejected by the persistence
+layer or redacted in metadata.
+
+## Tools and Permissions
+
+`registries/tools.json` and `foundry tools --json` must remain aligned. Every
+registered tool has a contract, validator, permission, execution status and
+implementation.
+
+Permissions:
+
+- `read`: automatic inside the workspace
+- `write`: `--approve-write` or interactive approval
+- `command`: `--approve-command` or interactive approval
+- `network`: `--approve-network` or interactive approval
+- `external-write`: `--approve-external-write`
+
+Commands execute without a shell and are allowlisted. File operations cannot
+escape the workspace. HTTP tools allow GET/HEAD by default. Destructive source
+or external operations always require explicit authority.
+
+## MCP Integrations
+
+Copy `config/mcp.example.json` to `config/mcp.json`, configure only the needed
+server and keep `"active": false` until authorized.
+
+```powershell
+foundry mcp list
+foundry mcp connect github --approve-command
+foundry mcp call github search_repositories '{"q":"agent framework"}' --approve-command --approve-network --approve-external-write
+```
+
+MCP servers are not automatically installed or started. They require the
+corresponding executable, credentials, network access and explicit authorization.
+No integration is reported as working until it is tested in its environment.
+
+## Native Host CLIs
+
+The architecture and skills remain usable from Copilot, Claude Code and Codex:
 
 ```bash
 cd /c/Agents/aiAutonomousAgentsCreation
 copilot
 ```
 
-To launch Claude Code or Codex CLI, run only the matching line after changing
-directory:
-
 ```bash
 claude
 ```
@@ -72,214 +267,37 @@ claude
 codex
 ```
 
-### Ubuntu or WSL
+Those adapters load `AGENTS.md`. For executable orchestration, ask the host to
+run the workspace `foundry` commands rather than assuming its global tools.
+Provider-specific files contain no duplicated logic.
 
-For a Windows workspace accessed from Ubuntu/WSL, use the `/mnt/c` path:
-
-```bash
-cd /mnt/c/Agents/aiAutonomousAgentsCreation
-copilot
-```
-
-Or replace `copilot` with `claude` or `codex`.
-
-```bash
-cd /mnt/c/Agents/aiAutonomousAgentsCreation
-claude
-```
-
-```bash
-cd /mnt/c/Agents/aiAutonomousAgentsCreation
-codex
-```
-
-The CLI must be installed and authenticated in the environment where it is
-launched. A Windows installation is not automatically available inside WSL,
-and a WSL installation is not automatically available in Git Bash.
-
-## First Session
-
-Paste a goal such as:
-
-```text
-Build a Customer Onboarding autonomous system. First discover what information
-and artifacts are missing. Do not design or generate code yet.
-```
-
-Or provide existing evidence:
-
-```text
-Analyze the files in the approved input folder. Begin with discovery, build
-the business glossary and knowledge graph, and ask only blocking questions.
-```
-
-The first result should be an evidence inventory, gaps, assumptions, and a
-clarification request when required.
-
-## First Use
-
-1. Add authorized artifacts under `inputs/`, or provide approved paths/URLs.
-2. Describe the business outcome and known constraints.
-3. The foundry starts with discovery and identifies missing evidence.
-4. Review the resulting model before design or code generation.
-
-See `inputs/README.md` for artifact placement and ready-to-use prompts.
-
-## Common Requests
-
-Use short, outcome-focused prompts:
-
-```text
-Discover this ATS platform from the available repository and documents.
-```
-
-```text
-Analyze the customer onboarding workflow and identify approval chains,
-decision points, integrations, and data flows.
-```
-
-```text
-Build the enterprise knowledge graph and update the business glossary.
-```
-
-```text
-Design an autonomous testing platform using the approved enterprise model.
-Do not generate implementation code until the architecture review passes.
-```
-
-```text
-Evaluate the proposed architecture for security, scalability, reliability,
-maintainability, cost, observability, enterprise readiness, and governance.
-```
-
-```text
-Recommend the minimum tools, skills, and MCPs needed for this task. Keep
-everything else inactive.
-```
-
-## Shortcuts and Command Syntax
-
-Provider CLIs do not share one universal shortcut language.
-
-| Syntax | Meaning |
-|---|---|
-| `PS C:\...>` | The PowerShell prompt shown by the terminal. Do not type it. |
-| `$` | A Bash-style prompt indicator used in documentation. Do not type the leading `$`; PowerShell variable syntax is separate. |
-| `Set-Location ...` | PowerShell command used before launching a provider. |
-| `cd /c/...` | Git Bash path for a Windows drive. |
-| `cd /mnt/c/...` | Ubuntu/WSL path for a Windows drive. |
-| `/` | Provider slash-command prefix, not a workspace requirement. Type `/help` inside a provider CLI to see commands supported by that version. |
-| `/help` | The safest way to discover provider-specific shortcuts. |
-| Plain English | The provider-independent interface for this workspace and the recommended way to request work. |
-| `@AGENTS.md` | A Claude adapter import inside `CLAUDE.md`; it is not a command users need to type. |
-| Skill name | A capability such as `security-review`. Ask for the capability in plain English; do not assume every provider exposes it as a slash command. |
-
-Do not enter a dollar sign at the start of copied Bash commands. The `$` shown
-in Unix documentation normally represents the shell prompt, not part of the
-command. In PowerShell, `$` can begin a variable, so examples here only use it
-as a prompt indicator when explicitly labeled as such.
-
-Example:
+## Tests
 
 ```powershell
-Set-Location 'C:\Agents\aiAutonomousAgentsCreation'
+python -m unittest discover -s tests -v
+python -m compileall -q src
 ```
 
-Not:
+Tests use temporary workspaces and mock providers. No real API credential is
+required. The Java acceptance scenario additionally requires Maven and Java.
 
-```text
-$ Set-Location 'C:\Agents\aiAutonomousAgentsCreation'
-```
+## Architecture and Reference
 
-Slash commands may expose provider features, but workspace skills are selected
-from `registries/skills.json` and should be invoked by task and context rather
-than by assuming they are globally loaded.
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+- [registries/](registries/)
+- [skills/](skills/)
+- [src/foundry/](src/foundry/)
+- [config/](config/)
+- [schemas/](schemas/)
 
-## Recommended Workflow
+## Current Limitations
 
-Use this sequence:
-
-1. `Discover`: inventory available evidence and blockers.
-2. `Analyze`: extract the enterprise model and knowledge graph.
-3. `Clarify`: answer only material questions.
-4. `Design`: create agent and enterprise architecture.
-5. `Review`: challenge traceability, boundaries, failures, and controls.
-6. `Evaluate`: apply the eight-dimension readiness gate.
-7. `Generate`: create the approved roadmap or implementation strategy.
-8. `Improve`: persist reusable lessons and reconcile new evidence.
-
-You can ask the provider to stop at any phase:
-
-```text
-Complete discovery only. Do not continue to design.
-```
-
-## Capability and MCP Use
-
-The workspace controls activation:
-
-- Skills come from `registries/skills.json`.
-- Tools come from `registries/tools.json`.
-- MCPs come from `registries/mcps.json`.
-- Workflows come from `registries/workflows.json`.
-- Domain packs come from `registries/domains.json`.
-- Current task activation is recorded in `registries/active.json`.
-
-Ask for external access explicitly when needed:
-
-```text
-Use the workspace-registered GitHub MCP for repository example/repository.
-Keep all other MCPs inactive.
-```
-
-Do not assume a global provider MCP, tool, prompt, or skill is available. It must
-first be explicitly registered in this workspace and authorized for the task.
-
-## Workspace Contract
-
-- Discovery always precedes generation.
-- Registries control capability activation.
-- Skills and domain packs load on demand.
-- Global capabilities remain inactive unless explicitly registered and enabled.
-- Knowledge, terminology, and memory persist independently of code.
-- Every substantial output receives an enterprise readiness evaluation.
-
-## Layout
-
-- `registries/`: five capability registries and the active selection
-- `skills/`: load-on-demand specialist procedures
-- `workflows/`: explicit lifecycle phases
-- `domains/`: domain terminology, ontology, workflows, and patterns
-- `knowledge/`: graphs, terminology, workflows, and artifact provenance
-- `memory/`: durable project, architecture, decision, and lesson records
-- `schemas/`: persistence contracts
-- `templates/`: reusable output structures
-- `inputs/`: approved project artifacts supplied by the user
-
-The default `registries/active.json` has no active MCP and no loaded specialist
-skill.
-
-## Where Results Are Stored
-
-- Project state: `memory/projects/`
-- Architecture decisions: `memory/decisions/`
-- Reusable lessons: `memory/lessons/`
-- Enterprise graph: `knowledge/graphs/enterprise-graph.json`
-- Business glossary and synonyms: `knowledge/terminology/`
-- Artifact provenance: `knowledge/artifacts/`
-- Workflow maps: `knowledge/workflows/`
-
-The workspace updates existing records when evidence changes and avoids
-duplicating memory. Secrets, credentials, raw conversations, and transient
-logs must not be stored.
-
-## Troubleshooting
-
-| Problem | Action |
-|---|---|
-| Provider command is not found | Install or sign in to that CLI first, then reopen PowerShell. |
-| Workspace behavior did not load | Confirm the terminal current directory with `Get-Location`. It must be the workspace path. |
-| Too much context is loaded | Ask: "Rebuild a task-scoped context pack and load only the required skill and workflow metadata." |
-| An MCP is unexpectedly active | Deactivate it and keep `registries/active.json` aligned with the task. |
-| The provider invents facts | Ask it to mark the claim as assumption or unknown and provide the source ID. |
-| The provider begins coding too early | Say: "Stop implementation. Return to the discovery phase and list blocking evidence gaps." |
+- Model responses are model-assisted skill selection, not an unrestricted
+  autonomous code generator.
+- Java safe fixes are intentionally conservative; unsupported compiler errors
+  remain reported rather than guessed.
+- PDF/DOCX/PPTX/XLSX/Visio parsing and enterprise application connectors require
+  separately authorized MCPs or input conversion to text/CSV/OpenAPI/JSON.
+- External MCPs, providers and URLs are inactive until configured and approved.
+- Production deployment, continuous scheduling and unattended external actions
+  are outside a local task execution.

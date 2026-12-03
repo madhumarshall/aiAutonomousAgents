@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.runtime/
+config/providers.json
+config/mcp.json
+.pytest_cache/
+.mypy_cache/
+.coverage
