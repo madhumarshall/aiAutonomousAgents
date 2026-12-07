@@ -7,3 +7,5 @@ config/mcp.json
 .pytest_cache/
 .mypy_cache/
 .coverage
+
+skills/
